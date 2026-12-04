@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { Brand } from "./chrome";
 import { site, navigation, collaboration } from "@/content/site";
-import { services, serviceUrl } from "@/content/services";
+import { services } from "@/content/services";
 import type { Project } from "@/content/projects";
 
 export function Action({ href, children, variant = "primary" }: { href: string; children: ReactNode; variant?: "primary" | "outline" }) {
@@ -30,41 +30,28 @@ export function Breadcrumbs({ parent, current }: { parent?: { label: string; hre
   </nav>;
 }
 
-export function PageIntro({ title, description, parent, current = title, label, image, photo }: {
-  title: string; description: string; parent?: { label: string; href: string }; current?: string; label?: string; image?: string; photo?: { src: string; alt: string; width: number; height: number; caption: string };
+export function PageIntro({ title, description, parent, current = title, label, image, photo, visual }: {
+  title: string; description: string; parent?: { label: string; href: string }; current?: string; label?: string; image?: string; visual?: ReactNode; photo?: { src: string; alt: string; width: number; height: number; caption: string };
 }) {
   return <section className="dark page-intro">
     <div className="wrap">
       <Breadcrumbs parent={parent} current={current} />
-      <div className={image || photo ? "intro-grid" : "intro-copy"}>
+      <div className={image || photo || visual ? "intro-grid" : "intro-copy"}>
         <Reveal>
           {label && <Eyebrow>{label}</Eyebrow>}
           <h1>{title}</h1>
           <p className="lede">{description}</p>
         </Reveal>
-        {photo ? <Reveal as="figure" type="fade" className="intro-image intro-workshop">
+        {visual ?? (photo ? <Reveal as="figure" type="fade" className="intro-image intro-workshop">
           <MediaTrigger slides={Object.values(workshopPhotos)} src={photo.src}><Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(max-width: 820px) 90vw, 360px" preload /></MediaTrigger>
           <figcaption>{photo.caption}</figcaption>
         </Reveal> : image && <Reveal as="figure" type="fade" className="intro-image">
           <Image src={image} width={800} height={540} alt="" preload />
           <figcaption>Техническая иллюстрация</figcaption>
-        </Reveal>}
+        </Reveal>)}
       </div>
     </div>
   </section>;
-}
-
-export function ServiceList() {
-  return <RevealGroup as="ul" className="service-list">
-    {services.map((service, index) => (
-      <RevealItem as="li" index={index} key={service.slug}><Link href={serviceUrl(service.slug)} className="service-row">
-        <span className="service-num">{service.number}</span>
-        <h3>{service.shortTitle}</h3>
-        <p>{service.summary}</p>
-        <ArrowUpRight className="row-arrow" size={23} aria-hidden="true" />
-      </Link></RevealItem>
-    ))}
-  </RevealGroup>;
 }
 
 export function Process() {
@@ -93,14 +80,14 @@ export function ContactBand({ service }: { service?: string }) {
   </section>;
 }
 
-export function ProjectList({ projects, compact = false }: { projects: Project[]; compact?: boolean }) {
+export function ProjectList({ projects, compact = false, textOnly = false }: { projects: Project[]; compact?: boolean; textOnly?: boolean }) {
   if (!projects.length) return <p className="muted">Материалы для портфолио подготавливаются.</p>;
 
   return <RevealGroup className={compact ? "projects-grid compact" : "projects-grid"}>
     {projects.map((project, index) => {
       const service = services.find(({ slug }) => slug === project.serviceSlug);
       return <RevealItem as="article" type="fade" index={index} className="project" key={project.id} id={project.id}>
-        <div className="project-visual">
+        {!textOnly && <div className="project-visual">
           {project.caseStudy ? (
             <figure className="project-illustration project-case-cover">
               <MediaTrigger src={project.caseStudy.afterPhotos[0].src} slides={project.caseStudy.afterPhotos}>
@@ -120,12 +107,12 @@ export function ProjectList({ projects, compact = false }: { projects: Project[]
               <figcaption>{project.status === "demo" ? "Иллюстрация примера" : "Фотографии подготавливаются"}</figcaption>
             </figure>
           )}
-        </div>
+        </div>}
         <div className="project-copy">
           <p className="project-category">{project.status === "demo" && <span>Пример оформления</span>}{service?.shortTitle}</p>
           <h3>{project.title}</h3>
           <p>{project.task}</p>
-          {project.caseStudy ? <TextLink href={`/projects/${project.id}/`}>Смотреть проект</TextLink> : compact ? <TextLink href={`/projects/#${project.id}`}>Материал</TextLink> : (
+          {project.caseStudy ? <TextLink href={`/projects/${project.id}/`}>Смотреть проект</TextLink> : compact && !textOnly ? <TextLink href={`/projects/#${project.id}`}>Материал</TextLink> : (
             <dl className="project-details">
               <div><dt>Выполненные работы</dt><dd>{project.work ?? "Описание работ будет добавлено."}</dd></div>
               <div><dt>Результат</dt><dd>{project.result ?? "Материалы для описания результата будут добавлены."}</dd></div>

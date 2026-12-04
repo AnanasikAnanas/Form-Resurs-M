@@ -1,4 +1,6 @@
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
+import { IndustrialPhoto } from "@/components/industrial-photo";
+import { servicePhotography } from "@/content/industrial";
 import { workshopPhotos } from "@/content/workshop";
 import { notFound } from "next/navigation";
 import { ContactBand, PageIntro, ProjectList, TextLink } from "@/components/editorial";
@@ -26,8 +28,13 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
   const related = visibleProjects.filter(({ serviceSlug }) => serviceSlug === slug);
 
+  const photo = servicePhotography[service.slug];
+
   return <>
-    <PageIntro title={service.title} description={service.summary} label={`Направление ${service.number}`} current={service.shortTitle} image={service.image} photo={slug === "mold-maintenance" ? workshopPhotos.maintenance : undefined} parent={{ href: "/services/", label: "Услуги" }} />
+    <PageIntro title={service.title} description={service.summary} label={`Направление ${service.number}`} current={service.shortTitle} visual={slug !== "mold-maintenance" ? <figure className={`intro-image industrial-intro-image industrial-service--${slug}`}>
+      <div className="industrial-service-image"><IndustrialPhoto photo={photo} sizes="(max-width: 760px) 92vw, 40vw" priority /></div>
+      <figcaption>{photo.caption}</figcaption>
+    </figure> : undefined} photo={slug === "mold-maintenance" ? workshopPhotos.maintenance : undefined} parent={{ href: "/services/", label: "Услуги" }} />
     <section className="section"><div className="wrap detail-grid">
       <Reveal><h2>Особенности</h2><p className="section-lede">{service.features}</p></Reveal>
       <div><Reveal as="h2">Типичные задачи</Reveal><RevealGroup as="ul" className="rule-list">{service.tasks.map((task, index) => <RevealItem as="li" index={index} key={task}>{task}</RevealItem>)}</RevealGroup></div>
