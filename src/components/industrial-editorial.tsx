@@ -11,7 +11,7 @@ export function CinematicHero() {
 
   return <section className="cinematic-hero dark">
     <div className="wrap cinematic-hero-layout">
-      <div className="hero-copy cinematic-copy">
+      <Reveal className="hero-copy cinematic-copy">
         <Eyebrow>Слесарная мастерская · {site.city}</Eyebrow>
         <h1><span className="hero-heading-line">Восстанавливаем</span> металл. <span>Возвращаем точность.</span></h1>
         <p className="lede">Ремонт и обслуживание пресс-форм, лазерная наплавка и полировка формообразующих поверхностей.</p>
@@ -19,13 +19,13 @@ export function CinematicHero() {
           <Action href="/contacts/#inquiry">Рассчитать стоимость</Action>
           <Action href="/projects/" variant="outline">Смотреть выполненные работы</Action>
         </div>
-      </div>
-      <figure className="cinematic-frame">
+      </Reveal>
+      <Reveal as="figure" type="image" className="cinematic-frame">
         <div className="cinematic-viewport">
           <IndustrialPhoto photo={photo} sizes="(max-width: 760px) 100vw, (max-width: 1740px) 54vw, 940px" priority />
         </div>
         <figcaption>{photo.caption}</figcaption>
-      </figure>
+      </Reveal>
     </div>
   </section>;
 }

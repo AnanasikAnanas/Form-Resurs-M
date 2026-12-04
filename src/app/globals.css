@@ -410,6 +410,10 @@ h3 { font-size: clamp(1.15rem, 1.8vw, 1.65rem); line-height: 1.15; letter-spacin
 }
 .comparison { min-width: 0; }
 .comparison-images { position: relative; overflow: hidden; background: #23282e; }
+.comparison-grid { position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: .16; background-image: linear-gradient(rgb(255 255 255 / 55%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 55%) 1px, transparent 1px); background-size: 10% 10%; mask-image: linear-gradient(90deg, #000 0 42%, transparent 76%); }
+.comparison-coordinate { position: absolute; z-index: 2; color: var(--white); background: rgb(23 27 32 / 82%); padding: 5px 8px; pointer-events: none; font: 500 9px/1.4 var(--mono); letter-spacing: .08em; }
+.comparison-coordinate-top { inset: auto auto 12px 12px; }
+.comparison-coordinate-bottom { inset: auto 12px 12px auto; }
 .comparison-images img { object-fit: cover; }
 .comparison-before { position: absolute; inset: 0; }
 .comparison-label { position: absolute; z-index: 1; top: 12px; padding: 4px 10px; background: var(--graphite); color: var(--white); font: 500 12px/1.5 var(--mono); pointer-events: none; }
@@ -472,6 +476,10 @@ h3 { font-size: clamp(1.15rem, 1.8vw, 1.65rem); line-height: 1.15; letter-spacin
 .cinematic-copy .hero-actions { max-width: 570px; }
 .cinematic-copy .hero-actions .action-outline { background: rgb(19 23 28 / 48%); }
 .cinematic-copy .hero-actions .action-outline:hover { background: var(--white); color: var(--graphite); }
+.cinematic-copy .eyebrow, .cinematic-copy h1, .cinematic-copy .lede, .cinematic-copy .hero-actions { animation: hero-enter var(--motion-hero) var(--ease-out) both; }
+.cinematic-copy h1 { animation-delay: 70ms; }
+.cinematic-copy .lede { animation-delay: 140ms; }
+.cinematic-copy .hero-actions { animation-delay: 210ms; }
 
 .cinematic-frame {
   position: absolute;
@@ -522,6 +530,9 @@ h3 { font-size: clamp(1.15rem, 1.8vw, 1.65rem); line-height: 1.15; letter-spacin
   letter-spacing: .06em;
   text-transform: uppercase;
 }
+.cinematic-frame .cinematic-viewport { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 0); }
+.cinematic-frame .cinematic-viewport img { animation: cinematic-photo-reveal 900ms var(--ease-out) both; }
+@keyframes cinematic-photo-reveal { from { clip-path: inset(0 100% 0 0); transform: scale(1.04); } to { clip-path: inset(0); transform: scale(1); } }
 
 .industrial-heading { padding-block-end: 24px; border-bottom: 1px solid var(--rule); }
  .industrial-service--laser-welding { --service-crop: 50% 77%; }
@@ -645,11 +656,21 @@ h3 { font-size: clamp(1.15rem, 1.8vw, 1.65rem); line-height: 1.15; letter-spacin
 .catalog-cross::after { left: 7px; width: 1px; height: 15px; }
 .catalog-cross-top { top: 18px; right: 18px; }
 .catalog-cross-bottom { bottom: 18px; left: 18px; }
+.catalog-image-stage::before, .catalog-image-stage::after { content: ""; position: absolute; z-index: 2; pointer-events: none; background: rgb(255 255 255 / 42%); }
+.catalog-image-stage::before { top: 0; bottom: 0; left: 50%; width: 1px; transform: scaleY(0); transform-origin: top; }
+.catalog-image-stage::after { top: 50%; left: 0; right: 0; height: 1px; transform: scaleX(0); transform-origin: left; }
+.catalog-preview:focus-within .catalog-image-stage::before, .catalog-preview:hover .catalog-image-stage::before { transform: scaleY(1); transition: transform 650ms var(--ease-out); }
+.catalog-preview:focus-within .catalog-image-stage::after, .catalog-preview:hover .catalog-image-stage::after { transform: scaleX(1); transition: transform 650ms var(--ease-out) 80ms; }
 .catalog-mobile-photo { display: none; }
 .metal-interlude-note { max-width: 40ch; margin-top: 28px; color: #d3d6d8; font-size: clamp(1rem, 1.5vw, 1.25rem); }
 .metal-interlude-copy h2 { font-size: clamp(2.5rem, 6vw, 6.4rem); }
 .metal-interlude-copy { padding-block: 68px 100px; }
 .metal-interlude-copy::before { content: ""; position: absolute; inset: 40px 0 auto; height: 1px; background: rgb(255 255 255 / 25%); }
+.steps li { transition: padding-inline-start var(--motion-reveal) var(--ease-out); }
+.steps li:hover, .steps li:focus-within { padding-inline-start: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-copy .eyebrow, .cinematic-copy h1, .cinematic-copy .lede, .cinematic-copy .hero-actions, .cinematic-frame .cinematic-viewport img { animation: none; }
+}
 @media (max-width: 760px) {
   .service-catalog { display: block; }
   .catalog-preview { display: none; }
