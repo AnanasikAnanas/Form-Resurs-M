@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Action, Breadcrumbs, Eyebrow } from "@/components/editorial";
+import { Action, Breadcrumbs, ContactBand, Eyebrow, PageIntro } from "@/components/editorial";
+import { SealRestorationCase } from "@/components/seal-restoration-case";
 import { MediaTrigger } from "@/components/media-trigger";
 import { BeforeAfterComparison } from "@/components/before-after-comparison";
 import { Reveal } from "@/components/reveal";
@@ -35,6 +36,14 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find(entry => entry.id === slug && entry.status === "published" && entry.caseStudy);
   if (!project?.caseStudy) notFound();
+  if (project.id === "seal-restoration") return <>
+    <PageIntro title="Восстановление посадочных участков" description="Лазерная наплавка и подготовка посадочных мест под уплотнительные кольца." />
+    <section className="section"><div className="wrap">
+      <Breadcrumbs parent={{ href: "/projects/", label: "Наши работы" }} current="Восстановление посадочных участков" />
+      <SealRestorationCase />
+    </div></section>
+    <ContactBand />
+  </>;
   const study = project.caseStudy;
   const photos = [...study.beforePhotos, ...study.afterPhotos];
   const comparison = study.comparison;

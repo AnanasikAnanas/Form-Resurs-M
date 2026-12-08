@@ -1,3 +1,5 @@
+import { sealRestoration } from "./seal-restoration";
+
 export type Project = {
   id: string;
   serviceSlug: string;
@@ -25,6 +27,28 @@ export type Project = {
 export type ProjectPhoto = { src: string; alt: string; caption: string; width: number; height: number };
 
 export const projects: Project[] = [
+  {
+    id: "seal-restoration",
+    serviceSlug: "laser-welding",
+    title: sealRestoration.title,
+    task: sealRestoration.description,
+    work: "Лазерная наплавка и подготовка посадочных мест",
+    result: "Посадочные места с установленными уплотнительными кольцами",
+    before: "/images/seal-restoration/01-before-964.webp",
+    after: "/images/seal-restoration/03-result-964.webp",
+    status: "published",
+    caseStudy: {
+      formNumber: "Посадочные участки",
+      product: "Восстановление посадочных мест",
+      subtitle: sealRestoration.description,
+      description: [sealRestoration.description],
+      operations: ["Лазерная наплавка", "Подготовка посадочных мест под уплотнительные кольца"],
+      beforeCaption: sealRestoration.stages[0].text,
+      afterCaption: sealRestoration.stages[2].text,
+      beforePhotos: sealRestoration.stages.slice(0, 2).map(stage => ({ src: `/images/seal-restoration/${stage.image}-964.webp`, alt: stage.alt, caption: stage.title, width: 964, height: 1280 })),
+      afterPhotos: [{ src: "/images/seal-restoration/03-result-964.webp", alt: sealRestoration.stages[2].alt, caption: "Результат · уплотнительные кольца", width: 964, height: 1280 }],
+    },
+  },
   {
     id: "frm-560",
     serviceSlug: "mold-repair",

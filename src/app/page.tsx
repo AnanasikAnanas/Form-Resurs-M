@@ -3,6 +3,7 @@ import { WorkshopPhoto } from "@/components/workshop-photo";
 import { ContactBand, Process, TextLink } from "@/components/editorial";
 import { CinematicHero, FeaturedRestoration, IndustrialServices, MetalInterlude } from "@/components/industrial-editorial";
 import { pageMeta } from "@/content/seo";
+import { SealRestorationCase } from "@/components/seal-restoration-case";
 
 export const metadata = pageMeta("Ремонт и обслуживание пресс-форм в Подольске", "Слесарная мастерская в Подольске. Ремонт и обслуживание пресс-форм, лазерная наплавка и полировка формообразующих поверхностей.", "/");
 
@@ -44,6 +45,7 @@ export default function Home() {
       <div className="wrap">
         <Reveal className="section-heading"><h2>Наши работы</h2><TextLink href="/projects/">К портфолио</TextLink></Reveal>
         <FeaturedRestoration />
+        <SealRestorationCase />
       </div>
     </section>
     <Process />
