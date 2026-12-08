@@ -4,28 +4,34 @@ import { MediaTrigger } from "./media-trigger";
 import { Reveal } from "./reveal";
 import { industrialPhotos } from "@/content/industrial";
 import { visibleProjects } from "@/content/projects";
+import Image from "next/image";
+import { workshopPhotos } from "@/content/workshop";
 import { site } from "@/content/site";
 
 export function CinematicHero() {
-  const photo = industrialPhotos.hero;
+  const photo = workshopPhotos.mold;
 
-  return <section className="cinematic-hero dark">
-    <div className="wrap cinematic-hero-layout">
-      <Reveal className="hero-copy cinematic-copy">
-        <Eyebrow>Слесарная мастерская · {site.city}</Eyebrow>
-        <h1><span className="hero-heading-line">Восстанавливаем</span> металл. <span>Возвращаем точность.</span></h1>
-        <p className="lede">Ремонт и обслуживание пресс-форм, лазерная наплавка и полировка формообразующих поверхностей.</p>
-        <div className="hero-actions">
-          <Action href="/contacts/#inquiry">Рассчитать стоимость</Action>
-          <Action href="/projects/" variant="outline">Смотреть выполненные работы</Action>
+  return <section className="craft-hero" aria-labelledby="craft-hero-title">
+    <div className="wrap craft-grid">
+      <p className="craft-kicker tool-line">Слесарная мастерская · {site.city}</p>
+      <h1 className="craft-title" id="craft-hero-title">
+        <span className="craft-title-mask"><span>Восстанавливаем<span className="craft-metal"> металл.</span></span></span>{" "}
+        <span className="craft-title-mask"><span>Возвращаем точность.</span></span>
+      </h1>
+      <figure className="craft-hero-photo">
+        <div className="craft-hero-media">
+          <picture>
+            <source media="(max-width: 700px)" srcSet="/images/workshop/mold-hero-720.webp" />
+            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" fetchPriority="high" />
+          </picture>
         </div>
-      </Reveal>
-      <Reveal as="figure" type="image" className="cinematic-frame">
-        <div className="cinematic-viewport">
-          <IndustrialPhoto photo={photo} sizes="(max-width: 760px) 100vw, (max-width: 1740px) 54vw, 940px" priority />
-        </div>
-        <figcaption>{photo.caption}</figcaption>
-      </Reveal>
+        <figcaption className="tool-line">{photo.caption}</figcaption>
+      </figure>
+      <div className="craft-hero-copy">
+        <p>Ремонт и обслуживание пресс-форм, лазерная наплавка и полировка формообразующих поверхностей.</p>
+        <Action href="/contacts/#inquiry">Рассчитать стоимость</Action>
+        <TextLink href="/projects/">Смотреть выполненные работы</TextLink>
+      </div>
     </div>
   </section>;
 }
@@ -40,7 +46,7 @@ export function MetalInterlude() {
       <figcaption>{photo.caption}</figcaption>
     </Reveal>
     <div className="wrap metal-interlude-copy">
-      <Reveal><Eyebrow>FRM / PRECISION METALWORKING</Eyebrow><h2 id="metal-interlude-title">Точность —<br />не случайность</h2><p className="metal-interlude-note">Внимание к поверхности. Работа с геометрией. Восстановление ресурса оснастки.</p></Reveal>
+      <Reveal><h2 id="metal-interlude-title">Точность —<br />не случайность</h2><p className="metal-interlude-note">Внимание к поверхности. Работа с геометрией. Восстановление ресурса оснастки.</p></Reveal>
     </div>
   </section>;
 }
@@ -56,7 +62,7 @@ export function FeaturedRestoration() {
 
   return <article className="restoration-feature" id={project.id}>
     <Reveal className="restoration-copy">
-      <Eyebrow>{caseStudy.formNumber}</Eyebrow>
+      <Eyebrow>01 / {caseStudy.formNumber}</Eyebrow>
       <h3>{project.title}</h3>
       <p>{project.work}</p>
       <TextLink href={`/projects/${project.id}/`}>Смотреть проект</TextLink>

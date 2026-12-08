@@ -17,14 +17,14 @@ const tasks = [
 export default function Home() {
   return <>
     <CinematicHero />
-    <section className="section" aria-labelledby="home-services-title">
+    <section className="section craft-services" aria-labelledby="home-services-title">
       <div className="wrap">
         <Reveal className="section-heading industrial-heading"><h2 id="home-services-title">Услуги мастерской</h2><TextLink href="/services/">Все услуги</TextLink></Reveal>
         <IndustrialServices />
       </div>
     </section>
     <MetalInterlude />
-    <section className="section">
+    <section className="section craft-workshop">
       <div className="wrap workshop-editorial">
         <Reveal className="paragraph-stack workshop-editorial-copy">
           <h2>Слесарная мастерская</h2>
@@ -35,13 +35,13 @@ export default function Home() {
         <WorkshopPhoto photo="bench" className="workshop-editorial-photo" sizes="(max-width: 760px) 92vw, 46vw" />
       </div>
     </section>
-    <section className="section dark">
+    <section className="section dark craft-tasks">
       <div className="wrap split">
         <Reveal type="side"><h2>Производственные задачи</h2><p className="section-caption">Перечень работ согласуем после предварительного рассмотрения оснастки.</p></Reveal>
         <ul className="task-list">{tasks.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ul>
       </div>
     </section>
-    <section className="section">
+    <section className="section craft-archive">
       <div className="wrap">
         <Reveal className="section-heading"><h2>Наши работы</h2><TextLink href="/projects/">К портфолио</TextLink></Reveal>
         <FeaturedRestoration />

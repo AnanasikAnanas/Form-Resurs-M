@@ -13,7 +13,7 @@ export function SealRestorationCase() {
   const stage = content.stages[active];
   return <article className="seal-case" aria-labelledby={`${id}-title`}>
     <header className="seal-case-heading">
-      <p className="eyebrow">FRM / ENGINEERING CASE</p>
+      <p className="eyebrow">02 / Лазерная наплавка</p>
       <h3 id={`${id}-title`}>{content.title}</h3>
       <p>{content.description}</p>
     </header>
@@ -41,7 +41,7 @@ export function SealRestorationCase() {
               <span className="seal-case-marker" style={{ left: `${stage.point[0]}%`, top: `${stage.point[1]}%` }} aria-hidden="true"><i /><span>{stage.annotation}</span></span>
             </motion.figure>
           </AnimatePresence>
-          <span className="seal-case-photo-label" aria-hidden="true">FRM / LASER CLADDING <b>0{active + 1} / 03</b></span>
+          <span className="seal-case-photo-label" aria-hidden="true">Этап восстановления <b>0{active + 1} / 03</b></span>
         </div>
         <div className="seal-case-caption"><span>0{active + 1} / {stage.title}</span><p>{stage.text}</p></div>
       </div>

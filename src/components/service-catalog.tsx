@@ -36,7 +36,7 @@ export function ServiceCatalog() {
             <p>{item.summary}</p>
             <Link href={serviceUrl(item.slug)} className="text-link">Подробнее об услуге<ArrowUpRight size={17} aria-hidden="true" /></Link>
             <figure className={`catalog-mobile-photo industrial-service--${item.slug}`}>
-              <IndustrialPhoto photo={image} sizes="(max-width: 760px) 90vw, 1px" />
+              <IndustrialPhoto photo={image} sizes="(max-width: 860px) 90vw, 1px" />
               <figcaption>{image.caption}</figcaption>
             </figure>
           </div>
@@ -45,7 +45,7 @@ export function ServiceCatalog() {
     </div>
     <Reveal type="fade" className="catalog-preview" >
       <div className="catalog-preview-heading" aria-hidden="true">
-        <span>FRM / ENGINEERING</span>
+        <span>{service.shortTitle}</span>
         <span>{String(active + 1).padStart(2, "0")} / 04</span>
       </div>
       <div className="catalog-image-stage">
@@ -58,11 +58,9 @@ export function ServiceCatalog() {
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : .55, ease }}
           >
-            <IndustrialPhoto photo={photo} sizes="(max-width: 760px) 1px, (max-width: 1660px) 54vw, 870px" />
+            <IndustrialPhoto photo={photo} sizes="(max-width: 860px) 1px, (max-width: 1660px) 54vw, 870px" />
           </motion.figure>
         </AnimatePresence>
-        <span className="catalog-cross catalog-cross-top" aria-hidden="true" />
-        <span className="catalog-cross catalog-cross-bottom" aria-hidden="true" />
       </div>
       <p className="catalog-photo-caption">{photo.caption}</p>
     </Reveal>
