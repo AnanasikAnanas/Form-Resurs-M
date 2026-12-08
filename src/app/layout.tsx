@@ -5,6 +5,7 @@ import { siteUrl } from "@/content/seo";
 import { site } from "@/content/site";
 import "./globals.css";
 import "./art-direction.css";
+import "./industrial-motion.css";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ?? undefined,

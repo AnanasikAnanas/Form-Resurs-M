@@ -2,7 +2,6 @@
   --surface: #f8f8f6;
   --grid-gap: clamp(12px, 2vw, 32px);
   --tool-stroke: 2px;
-  --cut-ease: cubic-bezier(.69, 0, .18, 1);
 }
 
 .craft-grid {
@@ -152,31 +151,6 @@
 .contact-band, #inquiry { background: var(--surface); }
 #inquiry .inquiry-form { border-block-start: var(--tool-stroke) solid var(--accent); padding-block-start: 20px; }
 .inquiry-form :is(input:not([type="checkbox"]), select, textarea) { border-radius: 0; }
-
-@keyframes craft-header-cut { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-@keyframes craft-type-cut { from { clip-path: inset(0 0 100%); translate: 0 .24em; } to { clip-path: inset(0); translate: 0; } }
-@keyframes craft-meta-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes craft-photo-cut { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-@keyframes craft-photo-scroll { from { scale: 1; } to { scale: 1.09; } }
-@keyframes craft-title-scroll { from { translate: 0 0; } to { translate: 0 25px; } }
-@keyframes craft-header-scroll { to { border-block-end-color: var(--accent); } }
-
-@media (prefers-reduced-motion: no-preference) {
-  .site-header .header-inner { animation: craft-header-cut 200ms var(--cut-ease) backwards; }
-  .craft-title-mask { animation: craft-type-cut 450ms var(--cut-ease) 160ms backwards; }
-  .craft-title-mask:last-child { animation-delay: 235ms; }
-  .craft-kicker, .craft-hero-copy { animation: craft-meta-in 280ms ease 470ms backwards; }
-  .craft-hero-media { animation: craft-photo-cut 600ms var(--cut-ease) 530ms backwards; }
-  .site-header:focus-within .header-inner, .craft-hero-copy:focus-within { animation: none; }
-
-  @supports (animation-timeline: scroll()) {
-    .site-header { animation: craft-header-scroll linear both; animation-timeline: scroll(root block); animation-range: 0px 220px; }
-    @media (min-width: 861px) {
-      .craft-hero-media img { animation: craft-photo-scroll linear both; animation-timeline: scroll(root block); animation-range: 0px 650px; }
-      .craft-title { animation: craft-title-scroll linear both; animation-timeline: scroll(root block); animation-range: 0px 500px; }
-    }
-  }
-}
 
 @media (max-width: 1024px) {
   .craft-hero-photo { grid-column-end: 9; }

@@ -20,6 +20,7 @@ export function CinematicHero() {
       </h1>
       <figure className="craft-hero-photo">
         <div className="craft-hero-media">
+          <span className="craft-hero-tool" aria-hidden="true" />
           <picture>
             <source media="(max-width: 700px)" srcSet="/images/workshop/mold-hero-720.webp" />
             <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" fetchPriority="high" />
@@ -41,10 +42,10 @@ export { ServiceCatalog as IndustrialServices } from "./service-catalog";
 export function MetalInterlude() {
   const photo = industrialPhotos.macro;
   return <section className="metal-interlude dark" aria-labelledby="metal-interlude-title">
-    <Reveal type="image" as="figure" className="metal-panorama">
+    <figure className="metal-panorama">
       <IndustrialPhoto photo={photo} sizes="100vw" />
       <figcaption>{photo.caption}</figcaption>
-    </Reveal>
+    </figure>
     <div className="wrap metal-interlude-copy">
       <Reveal><h2 id="metal-interlude-title">Точность —<br />не случайность</h2><p className="metal-interlude-note">Внимание к поверхности. Работа с геометрией. Восстановление ресурса оснастки.</p></Reveal>
     </div>
