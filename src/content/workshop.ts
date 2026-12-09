@@ -1,5 +1,5 @@
 export const workshopPhotos = {
-  bench: { src: "/images/workshop/workshop-bench.webp", width: 960, height: 1280, alt: "Сотрудник у рабочего стола с раскрытой пресс-формой", caption: "Слесарная мастерская" },
+  bench: { src: "/images/editorial/toolmaker-1122.webp", width: 1122, height: 1402, alt: "Руки в перчатках обрабатывают участок пресс-формы абразивным инструментом", caption: "Слесарная обработка пресс-формы" },
   overview: { src: "/images/workshop/equipment-overview.webp", width: 960, height: 1280, alt: "Производственное оборудование и инструментальная тумба в мастерской", caption: "Оборудование мастерской" },
   optical: { src: "/images/workshop/optical-workstation.webp", width: 960, height: 1280, alt: "Рабочий стол с оптическим оборудованием и инструментами", caption: "Рабочее место с оптическим оборудованием" },
   mold: { src: "/images/workshop/mold-on-bench.webp", width: 1280, height: 960, alt: "Плита пресс-формы, направляющие и инструменты на рабочем столе", caption: "Пресс-форма на рабочем столе" },

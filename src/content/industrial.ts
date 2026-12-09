@@ -12,6 +12,8 @@ type EditorialPhoto = {
 const portraitWidths = [480, 800, 964] as const;
 
 export const industrialPhotos = {
+  craftHero: { file: "mold-surface", width: 1122, height: 1402, widths: [480, 800, 1122], alt: "Формообразующая поверхность пресс-формы с обработанными кромками", caption: "Формообразующая поверхность пресс-формы" },
+  assembly: { file: "mold-assembly", width: 1122, height: 1402, widths: [480, 800, 1122], alt: "Раскрытая пресс-форма с направляющими и втулками", caption: "Узлы пресс-формы" },
   hero: { file: "laser-hero", width: 964, height: 1205, widths: portraitWidths, alt: "Присадочная проволока у светящейся точки обработки на металлической детали", caption: "Лазерная наплавка · иллюстрация процесса" },
   mold: { file: "mold-repair", width: 1280, height: 960, widths: [480, 800, 1280], alt: "Плита пресс-формы, направляющие и инструменты на рабочем столе", caption: "Пресс-форма на рабочем столе" },
   maintenance: { file: "maintenance", width: 960, height: 1280, widths: [480, 800, 960], alt: "Деталь пресс-формы и инструменты на слесарном верстаке", caption: "Рабочее место для обслуживания оснастки" },
@@ -24,7 +26,7 @@ export const industrialPhotos = {
 export const servicePhotography = {
   "laser-welding": industrialPhotos.hero,
   "mold-polishing": industrialPhotos.surface,
-  "mold-repair": industrialPhotos.mold,
+  "mold-repair": industrialPhotos.assembly,
   "mold-maintenance": industrialPhotos.maintenance,
 } satisfies Record<(typeof services)[number]["slug"], EditorialPhoto>;
 

@@ -4,12 +4,10 @@ import { MediaTrigger } from "./media-trigger";
 import { Reveal } from "./reveal";
 import { industrialPhotos } from "@/content/industrial";
 import { visibleProjects } from "@/content/projects";
-import Image from "next/image";
-import { workshopPhotos } from "@/content/workshop";
 import { site } from "@/content/site";
 
 export function CinematicHero() {
-  const photo = workshopPhotos.mold;
+  const photo = industrialPhotos.craftHero;
 
   return <section className="craft-hero" aria-labelledby="craft-hero-title">
     <div className="wrap craft-grid">
@@ -21,10 +19,7 @@ export function CinematicHero() {
       <figure className="craft-hero-photo">
         <div className="craft-hero-media">
           <span className="craft-hero-tool" aria-hidden="true" />
-          <picture>
-            <source media="(max-width: 700px)" srcSet="/images/workshop/mold-hero-720.webp" />
-            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" fetchPriority="high" />
-          </picture>
+          <IndustrialPhoto photo={photo} sizes="(max-width: 700px) 92vw, (max-width: 1024px) 62vw, 72vw" priority />
         </div>
         <figcaption className="tool-line">{photo.caption}</figcaption>
       </figure>
