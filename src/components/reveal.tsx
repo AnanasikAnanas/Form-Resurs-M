@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
+import { industrialMotion } from "@/lib/industrial-motion";
 import { motion, useAnimationControls, useInView, useReducedMotion, type Variants } from "motion/react";
 
 const elements = { div: motion.div, section: motion.section, figure: motion.figure, li: motion.li, article: motion.article, h2: motion.h2 };
@@ -9,9 +10,9 @@ type Props = { children: ReactNode; className?: string; as?: keyof typeof elemen
 const motionEnd = { opacity: 1, x: 0, y: 0 };
 const imageMotionEnd = { ...motionEnd, clipPath: "inset(0%)" };
 const staggerContext = createContext(.08);
-const ease = [.22, 1, .36, 1] as const;
 
-export function Reveal({ children, className = "", as = "div", type = "up", delay = 0, duration = .62, amount = .2, id }: Props) {
+
+export function Reveal({ children, className = "", as = "div", type = "up", delay = 0, duration = industrialMotion.reveal.duration, amount = .2, id }: Props) {
   const ref = useRef<HTMLElement | null>(null);
   const eligible = useRef(false);
   const played = useRef(false);
@@ -26,7 +27,7 @@ export function Reveal({ children, className = "", as = "div", type = "up", dela
       y: type === "up" ? [20, 0] : [0, 0],
       x: type === "side" ? [16, 0] : [0, 0],
       ...(type === "image" && { clipPath: ["inset(0% 5% 0% 0%)", "inset(0% 0% 0% 0%)"] }),
-      transition: { duration, delay: Math.min(delay, .32), ease, type: "tween" },
+      transition: { duration, delay: Math.min(delay, .32), ease: industrialMotion.reveal.ease, type: "tween" },
     },
   };
   useEffect(() => {

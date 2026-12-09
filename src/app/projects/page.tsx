@@ -11,7 +11,7 @@ export default function ProjectsPage() {
   const examples = remaining.filter(({ status }) => status === "demo");
   return <>
     <PageIntro title="Наши работы" description="Ремонт, обслуживание и восстановление пресс-форм." />
-    <section className="section"><div className="wrap">
+    <section className="section craft-archive"><div className="wrap">
       <h2 className="sr-only">Портфолио мастерской</h2>
       <FeaturedRestoration />
       {projects.length > 0 && <ProjectList projects={projects} />}
